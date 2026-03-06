@@ -1,0 +1,25 @@
+-- Create table for patient anemia assessments
+CREATE TABLE IF NOT EXISTS `patient_anemia_assessments` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `patient_id` INT NOT NULL,
+  `hb_level` VARCHAR(64) NOT NULL,
+  `blood_transfusion` TINYINT(1) NOT NULL DEFAULT 0,
+  `bleeding_disorder` TINYINT(1) NOT NULL DEFAULT 0,
+  `mcv` VARCHAR(32) DEFAULT NULL,
+  `mch` VARCHAR(32) DEFAULT NULL,
+  `mchc` VARCHAR(32) DEFAULT NULL,
+  `rdw` VARCHAR(32) DEFAULT NULL,
+  `mentzer_level` VARCHAR(64) DEFAULT NULL,
+  `iron_deficiency` TINYINT(1) DEFAULT NULL,
+  `iron_result` TEXT DEFAULT NULL,
+  `doctor_note` TEXT DEFAULT NULL,
+  `doctor_id` INT DEFAULT NULL,
+  `status` ENUM('pending','reviewed') NOT NULL DEFAULT 'pending',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX (`patient_id`),
+  INDEX (`doctor_id`),
+  INDEX (`status`),
+  CONSTRAINT `fk_assessment_patient` FOREIGN KEY (`patient_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
